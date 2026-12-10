@@ -53,7 +53,8 @@ jobs:
             - name: Sign the built package
               working-directory: konjugate-resultplotviewer
               env:
-                  RESULTPLOTVIEWER_SIGNING_PRIVATE_KEY: ${{ secrets.RESULTPLOTVIEWER_SIGNING_PRIVATE_KEY }}
+                  RESULTPLOTVIEWER_SIGNING_ECDSA_P521_KEY: ${{ secrets.RESULTPLOTVIEWER_SIGNING_ECDSA_P521_KEY }}
+                  RESULTPLOTVIEWER_SIGNING_ML_DSA_87_KEY: ${{ secrets.RESULTPLOTVIEWER_SIGNING_ML_DSA_87_KEY }}
               run: node scripts/signPackage.mjs
             - name: Verify the signature against the registry
               working-directory: konjugate-resultplotviewer
